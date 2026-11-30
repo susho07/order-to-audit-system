@@ -1,7 +1,0 @@
-*.db
-__pycache__/
-.pytest_cache/
-.secret_key
-*.db-wal
-*.db-shm
-venv/
