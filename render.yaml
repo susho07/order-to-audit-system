@@ -1,0 +1,11 @@
+# One-click hosting on Render: New > Blueprint > point at this repo. SQLite lives on the persistent disk.
+services:
+  - type: web
+    name: orderaudit
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: sh -c "python seed.py && gunicorn -b 0.0.0.0:$PORT app:app"
+    envVars:
+      - {key: DB, value: /data/factory.db}
+      - {key: SECRET, generateValue: true}
+    disk: {name: data, mountPath: /data, sizeGB: 1}
